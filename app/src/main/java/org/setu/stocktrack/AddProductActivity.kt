@@ -51,11 +51,13 @@ class AddProductActivity : Activity() {
                     )
                     .setNegativeButton("Cancel", null)
                     .setPositiveButton("Delete") { _, _ ->
-                        InventoryStore.products.removeAll {
-                            it.id == existingProduct.id
-                        }
-                        finish()
-                    }
+                InventoryStore.products.removeAll {
+                    it.id == existingProduct.id
+                }
+
+                InventoryStore.save(this)
+                finish()
+            }
                     .show()
             }
         } else {
@@ -113,6 +115,7 @@ class AddProductActivity : Activity() {
             }
 
             finish()
+            InventoryStore.save(this)
         }
     }
 }
