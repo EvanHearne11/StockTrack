@@ -29,4 +29,15 @@
         android:layout_marginTop="4dp"
         android:text="Quantity: 25" />
 
+
+    <TextView
+        android:id="@+id/lowStockWarning"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LOW STOCK"
+        android:textColor="#B3261E"
+        android:textStyle="bold"
+        android:visibility="gone"
+        android:layout_marginTop="4dp" />
+
 </LinearLayout>

@@ -1,4 +1,3 @@
-
 package org.setu.stocktrack
 
 import android.view.LayoutInflater
@@ -23,6 +22,9 @@ class ProductAdapter(
 
         val productQuantity: TextView =
             itemView.findViewById(R.id.productQuantity)
+
+        val lowStockWarning: TextView =
+            itemView.findViewById(R.id.lowStockWarning)
     }
 
     override fun onCreateViewHolder(
@@ -46,6 +48,14 @@ class ProductAdapter(
             "SKU: ${product.sku} | Category: ${product.category}"
         holder.productQuantity.text =
             "Quantity: ${product.quantity}"
+
+        if (product.quantity <= product.minimumStock) {
+            holder.lowStockWarning.visibility = View.VISIBLE
+            holder.lowStockWarning.text =
+                "LOW STOCK — Minimum: ${product.minimumStock}"
+        } else {
+            holder.lowStockWarning.visibility = View.GONE
+        }
 
         holder.itemView.setOnClickListener {
             onProductClick(product)
