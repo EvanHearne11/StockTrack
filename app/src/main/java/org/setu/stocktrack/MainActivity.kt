@@ -3,9 +3,12 @@ package org.setu.stocktrack
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.Button
+import android.widget.EditText
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import android.widget.Button
 
 class MainActivity : Activity() {
 
@@ -28,6 +31,22 @@ class MainActivity : Activity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = productAdapter
 
+        val searchInput = findViewById<EditText>(R.id.searchInput)
+
+        searchInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(
+                s: CharSequence?, start: Int, count: Int, after: Int
+            ) {}
+
+            override fun onTextChanged(
+                s: CharSequence?, start: Int, before: Int, count: Int
+            ) {
+                productAdapter.filter(s?.toString().orEmpty())
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
         findViewById<Button>(R.id.addProductButton).setOnClickListener {
             startActivity(Intent(this, AddProductActivity::class.java))
         }
@@ -37,7 +56,7 @@ class MainActivity : Activity() {
         super.onResume()
 
         if (::productAdapter.isInitialized) {
-            productAdapter.notifyDataSetChanged()
+            productAdapter.refresh()
         }
     }
 }

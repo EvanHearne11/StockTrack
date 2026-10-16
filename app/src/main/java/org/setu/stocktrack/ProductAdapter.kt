@@ -7,9 +7,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class ProductAdapter(
-    private val products: List<Product>,
+    private val products: MutableList<Product>,
     private val onProductClick: (Product) -> Unit
 ) : RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
+
+    private var displayedProducts = products.toList()
 
     class ProductViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
@@ -41,7 +43,7 @@ class ProductAdapter(
         holder: ProductViewHolder,
         position: Int
     ) {
-        val product = products[position]
+        val product = displayedProducts[position]
 
         holder.productName.text = product.name
         holder.productDetails.text =
@@ -62,5 +64,22 @@ class ProductAdapter(
         }
     }
 
-    override fun getItemCount(): Int = products.size
+    override fun getItemCount(): Int = displayedProducts.size
+
+    fun filter(query: String) {
+        displayedProducts = if (query.isBlank()) {
+            products.toList()
+        } else {
+            products.filter { product ->
+                product.name.contains(query, ignoreCase = true) ||
+                        product.sku.contains(query, ignoreCase = true)
+            }
+        }
+
+        notifyDataSetChanged()
+    }
+
+    fun refresh() {
+        filter("")
+    }
 }

@@ -21,6 +21,16 @@
         android:paddingBottom="16dp" />
 
 
+    <EditText
+        android:id="@+id/searchInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Search by product name or SKU"
+        android:inputType="text"
+        android:singleLine="true"
+        android:layout_marginBottom="8dp" />
+
+
     <Button
         android:id="@+id/addProductButton"
         android:layout_width="match_parent"
