@@ -83,7 +83,7 @@ class AddProductActivity : Activity() {
             }
 
             if (quantity == null || minimumStock == null ||
-                quantity < 0 || minimumStock < 0
+                !StockValidator.isValidStock(quantity, minimumStock)
             ) {
                 Toast.makeText(
                     this,

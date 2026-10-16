@@ -51,7 +51,11 @@ class ProductAdapter(
         holder.productQuantity.text =
             "Quantity: ${product.quantity}"
 
-        if (product.quantity <= product.minimumStock) {
+        if (StockValidator.isLowStock(
+                product.quantity,
+                product.minimumStock
+            )
+        ) {
             holder.lowStockWarning.visibility = View.VISIBLE
             holder.lowStockWarning.text =
                 "LOW STOCK — Minimum: ${product.minimumStock}"
