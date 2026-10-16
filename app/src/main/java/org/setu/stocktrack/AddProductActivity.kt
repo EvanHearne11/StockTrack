@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import timber.log.Timber
 
 class AddProductActivity : Activity() {
 
@@ -55,8 +56,9 @@ class AddProductActivity : Activity() {
                     it.id == existingProduct.id
                 }
 
-                InventoryStore.save(this)
-                finish()
+                        InventoryStore.save(this)
+                        Timber.d("Product deleted: %s", existingProduct.name)
+                        finish()
             }
                     .show()
             }
@@ -114,8 +116,9 @@ class AddProductActivity : Activity() {
                 }
             }
 
-            finish()
             InventoryStore.save(this)
+            Timber.d("Product saved: %s", updatedProduct.name)
+            finish()
         }
     }
 }

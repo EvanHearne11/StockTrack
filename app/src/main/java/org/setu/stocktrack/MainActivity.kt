@@ -9,6 +9,8 @@ import android.widget.Button
 import android.widget.EditText
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import android.util.Log
+import timber.log.Timber
 
 class MainActivity : Activity() {
 
@@ -17,6 +19,11 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+        }
+
+        Timber.d("StockTrack started")
         setContentView(R.layout.activity_main)
         InventoryStore.load(this)
 
