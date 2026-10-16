@@ -1,4 +1,6 @@
+
 package org.setu.stocktrack
 
-class InventoryStore {
+object InventoryStore {
+    val products = SampleData.products.toMutableList()
 }

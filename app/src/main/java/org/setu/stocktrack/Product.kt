@@ -1,4 +1,10 @@
 package org.setu.stocktrack
 
-class Product {
-}
+data class Product(
+    val id: Long,
+    val name: String,
+    val sku: String,
+    val category: String,
+    val quantity: Int,
+    val minimumStock: Int
+)
