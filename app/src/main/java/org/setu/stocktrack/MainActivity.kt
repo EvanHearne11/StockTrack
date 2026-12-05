@@ -19,9 +19,8 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (BuildConfig.DEBUG) {
-            Timber.plant(Timber.DebugTree())
-        }
+        Timber.plant(Timber.DebugTree())
+        Timber.d("StockTrack started")
 
         Timber.d("StockTrack started")
         setContentView(R.layout.activity_main)

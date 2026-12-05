@@ -6,5 +6,6 @@ data class Product(
     val sku: String,
     val category: String,
     val quantity: Int,
-    val minimumStock: Int
+    val minimumStock: Int,
+    val barcode: String = ""
 )
