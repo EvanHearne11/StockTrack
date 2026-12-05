@@ -7,6 +7,9 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
+import android.content.Intent
+import android.net.Uri
+import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
@@ -14,6 +17,10 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import timber.log.Timber
 
 class AddProductActivity : Activity() {
+
+    private var selectedImagePath = ""
+    private lateinit var imagePreview: ImageView
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +47,11 @@ class AddProductActivity : Activity() {
             .build()
 
         val scanner = GmsBarcodeScanning.getClient(this, options)
+
+        val chooseImageButton =
+            findViewById<Button>(R.id.chooseImageButton)
+
+        imagePreview = findViewById(R.id.productImagePreview)
 
         scanButton.setOnClickListener {
             scanner.startScan()
@@ -70,6 +82,15 @@ class AddProductActivity : Activity() {
                 }
         }
 
+        chooseImageButton.setOnClickListener {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "image/*"
+            }
+
+            startActivityForResult(intent, 100)
+        }
+
         if (existingProduct != null) {
             title = "Edit Product"
 
@@ -79,6 +100,12 @@ class AddProductActivity : Activity() {
             quantityInput.setText(existingProduct.quantity.toString())
             minimumStockInput.setText(existingProduct.minimumStock.toString())
             barcodeInput.setText(existingProduct.barcode)
+
+            selectedImagePath = existingProduct.imagePath
+
+            if (selectedImagePath.isNotBlank()) {
+                imagePreview.setImageURI(Uri.parse(selectedImagePath))
+            }
 
             saveButton.text = "Update Product"
             deleteButton.visibility = View.VISIBLE
@@ -157,7 +184,8 @@ class AddProductActivity : Activity() {
                 category = category,
                 quantity = quantity,
                 minimumStock = minimumStock,
-                barcode = barcode
+                barcode = barcode,
+                imagePath = selectedImagePath
             )
 
             if (existingProduct == null) {
@@ -175,6 +203,32 @@ class AddProductActivity : Activity() {
             InventoryStore.save(this)
             Timber.d("Product saved: %s", updatedProduct.name)
             finish()
+        }
+    }
+
+    override fun onActivityResult(
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?
+    ) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == 100 && resultCode == RESULT_OK) {
+            val uri = data?.data ?: return
+
+            try {
+                contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (e: SecurityException) {
+                Timber.w(e, "Could not persist image permission")
+            }
+
+            // Store the selected URI for use when saving the product.
+            // The URI is handled by the product form.
+            selectedImagePath = uri.toString()
+            imagePreview.setImageURI(uri)
         }
     }
 }

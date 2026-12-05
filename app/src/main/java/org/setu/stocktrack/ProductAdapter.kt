@@ -1,8 +1,11 @@
+
 package org.setu.stocktrack
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
@@ -15,6 +18,9 @@ class ProductAdapter(
 
     class ProductViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
+
+        val productImage: ImageView =
+            itemView.findViewById(R.id.productImage)
 
         val productName: TextView =
             itemView.findViewById(R.id.productName)
@@ -50,6 +56,22 @@ class ProductAdapter(
             "SKU: ${product.sku} | Category: ${product.category}"
         holder.productQuantity.text =
             "Quantity: ${product.quantity}"
+
+        if (product.imagePath.isNotBlank()) {
+            try {
+                holder.productImage.setImageURI(
+                    Uri.parse(product.imagePath)
+                )
+            } catch (e: Exception) {
+                holder.productImage.setImageResource(
+                    android.R.drawable.ic_menu_gallery
+                )
+            }
+        } else {
+            holder.productImage.setImageResource(
+                android.R.drawable.ic_menu_gallery
+            )
+        }
 
         if (StockValidator.isLowStock(
                 product.quantity,

@@ -2,42 +2,58 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp"
+    android:orientation="horizontal"
+    android:padding="12dp"
     android:layout_marginBottom="8dp"
-    android:background="#F2F4F7"
-        >
-    <TextView
-        android:id="@+id/productName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Product name"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+    android:background="#F2F4F7">
 
-    <TextView
-        android:id="@+id/productDetails"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="SKU: ELEC-001 | Category: Electronics" />
+    <ImageView
+        android:id="@+id/productImage"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginEnd="12dp"
+        android:scaleType="centerCrop"
+        android:src="@android:drawable/ic_menu_gallery"
+        android:contentDescription="Product image" />
 
-    <TextView
-        android:id="@+id/productQuantity"
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Quantity: 25" />
+        android:layout_weight="1"
+        android:orientation="vertical">
 
+        <TextView
+            android:id="@+id/productName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Product name"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/lowStockWarning"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="LOW STOCK"
-        android:textColor="#B3261E"
-        android:textStyle="bold"
-        android:visibility="gone"
-        android:layout_marginTop="4dp" />
+        <TextView
+            android:id="@+id/productDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="SKU: ELEC-001 | Category: Electronics" />
+
+        <TextView
+            android:id="@+id/productQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Quantity: 25" />
+
+        <TextView
+            android:id="@+id/lowStockWarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LOW STOCK"
+            android:textColor="#B3261E"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
 
 </LinearLayout>
