@@ -52,6 +52,20 @@
             android:hint="Minimum stock level"
             android:inputType="number" />
 
+        <EditText
+            android:id="@+id/barcodeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Barcode (optional)"
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/scanBarcodeButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scan Barcode"
+            android:layout_marginTop="8dp" />
+
         <Button
             android:id="@+id/saveProductButton"
             android:layout_width="match_parent"
@@ -66,8 +80,6 @@
             android:text="Delete Product"
             android:visibility="gone"
             android:layout_marginTop="8dp" />
-
-
 
     </LinearLayout>
 </ScrollView>
