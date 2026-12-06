@@ -25,6 +25,7 @@ class MainActivity : Activity() {
         Timber.d("StockTrack started")
         setContentView(R.layout.activity_main)
         InventoryStore.load(this)
+        InventoryStore.loadMovements(this)
 
         val recyclerView =
             findViewById<RecyclerView>(R.id.productRecyclerView)
@@ -57,6 +58,13 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.addProductButton).setOnClickListener {
             startActivity(Intent(this, AddProductActivity::class.java))
         }
+
+        findViewById<Button>(R.id.stockHistoryButton)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, StockHistoryActivity::class.java)
+                )
+            }
     }
 
     override fun onResume() {

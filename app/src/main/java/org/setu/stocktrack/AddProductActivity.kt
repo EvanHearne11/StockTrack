@@ -189,13 +189,33 @@ class AddProductActivity : Activity() {
             )
 
             if (existingProduct == null) {
+
                 InventoryStore.products.add(updatedProduct)
+
+                // Record initial stock
+                InventoryStore.recordMovement(
+                    this,
+                    updatedProduct,
+                    0,
+                    updatedProduct.quantity
+                )
+
             } else {
+
                 val index = InventoryStore.products.indexOfFirst {
                     it.id == existingProduct.id
                 }
 
                 if (index != -1) {
+
+                    // Record stock changes
+                    InventoryStore.recordMovement(
+                        this,
+                        updatedProduct,
+                        existingProduct.quantity,
+                        updatedProduct.quantity
+                    )
+
                     InventoryStore.products[index] = updatedProduct
                 }
             }
