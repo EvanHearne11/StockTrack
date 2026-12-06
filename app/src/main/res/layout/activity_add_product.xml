@@ -66,6 +66,22 @@
             android:text="Scan Barcode"
             android:layout_marginTop="8dp" />
 
+        <ImageView
+            android:id="@+id/productImagePreview"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:contentDescription="Selected product image" />
+
+        <Button
+            android:id="@+id/chooseImageButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Choose Product Image" />
+
         <Button
             android:id="@+id/saveProductButton"
             android:layout_width="match_parent"

@@ -36,7 +36,8 @@ object InventoryStore {
                         category = item.getString("category"),
                         quantity = item.getInt("quantity"),
                         minimumStock = item.getInt("minimumStock"),
-                        barcode = item.optString("barcode", "")
+                        barcode = item.optString("barcode", ""),
+                        imagePath = item.optString("imagePath", "")
                     )
                 )
             }
@@ -59,6 +60,7 @@ object InventoryStore {
                 put("quantity", product.quantity)
                 put("minimumStock", product.minimumStock)
                 put("barcode", product.barcode)
+                put("imagePath", product.imagePath)
             }
 
             json.put(item)
