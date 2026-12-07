@@ -81,6 +81,13 @@ class MainActivity : Activity() {
                 )
             }
 
+        findViewById<Button>(R.id.mapsButton)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, MapsActivity::class.java)
+                )
+            }
+
         updateDashboard()
     }
 

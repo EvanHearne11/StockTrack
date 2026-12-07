@@ -11,6 +11,100 @@ object InventoryStore {
 
     private const val FILE_NAME = "inventory.json"
 
+
+    val suppliers = mutableListOf<Supplier>()
+
+    fun loadSuppliers(context: Context) {
+        val file = File(context.filesDir, "suppliers.json")
+
+        suppliers.clear()
+
+        // Create example suppliers on the first run
+        if (!file.exists()) {
+            suppliers.addAll(defaultSuppliers())
+            saveSuppliers(context)
+            return
+        }
+
+        try {
+            val jsonArray = JSONArray(file.readText())
+
+            for (i in 0 until jsonArray.length()) {
+                val item = jsonArray.getJSONObject(i)
+
+                suppliers.add(
+                    Supplier(
+                        id = item.getString("id"),
+                        name = item.getString("name"),
+                        category = item.getString("category"),
+                        latitude = item.getDouble("latitude"),
+                        longitude = item.getDouble("longitude"),
+                        phone = item.getString("phone"),
+                        email = item.getString("email")
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            suppliers.clear()
+            suppliers.addAll(defaultSuppliers())
+            saveSuppliers(context)
+        }
+    }
+
+    fun saveSuppliers(context: Context) {
+        val jsonArray = JSONArray()
+
+        suppliers.forEach { supplier ->
+            val item = JSONObject().apply {
+                put("id", supplier.id)
+                put("name", supplier.name)
+                put("category", supplier.category)
+                put("latitude", supplier.latitude)
+                put("longitude", supplier.longitude)
+                put("phone", supplier.phone)
+                put("email", supplier.email)
+            }
+
+            jsonArray.put(item)
+        }
+
+        val file = File(context.filesDir, "suppliers.json")
+        file.writeText(jsonArray.toString(4))
+    }
+
+    private fun defaultSuppliers(): List<Supplier> {
+        return listOf(
+            Supplier(
+                "SUP001",
+                "Supplier A",
+                "Electronics",
+                52.2650,
+                -7.1050,
+                "051 123456",
+                "supplierA@example.com"
+            ),
+            Supplier(
+                "SUP002",
+                "Supplier B",
+                "Packaging",
+                52.2530,
+                -7.1200,
+                "051 234567",
+                "supplierB@example.com"
+            ),
+            Supplier(
+                "SUP003",
+                "Supplier C",
+                "General Stock",
+                52.2700,
+                -7.1150,
+                "051 345678",
+                "supplierC@example.com"
+            )
+        )
+    }
+
+
     fun load(context: Context) {
         val file = File(context.filesDir, FILE_NAME)
 

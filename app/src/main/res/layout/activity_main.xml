@@ -121,6 +121,12 @@
         android:layout_height="wrap_content"
         android:text="Stock Movement History" />
 
+    <Button
+        android:id="@+id/mapsButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View Locations" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/productRecyclerView"
         android:layout_width="match_parent"
