@@ -8,6 +8,11 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import android.app.AlertDialog
+import android.text.InputType
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
 
 class ProductAdapter(
     private val products: MutableList<Product>,
@@ -33,6 +38,13 @@ class ProductAdapter(
 
         val lowStockWarning: TextView =
             itemView.findViewById(R.id.lowStockWarning)
+
+
+        val stockInButton: Button =
+            itemView.findViewById(R.id.stockInButton)
+
+        val stockOutButton: Button =
+            itemView.findViewById(R.id.stockOutButton)
     }
 
     override fun onCreateViewHolder(
@@ -88,6 +100,99 @@ class ProductAdapter(
         holder.itemView.setOnClickListener {
             onProductClick(product)
         }
+
+        holder.stockInButton.setOnClickListener {
+            showStockDialog(holder, product, true)
+        }
+
+        holder.stockOutButton.setOnClickListener {
+            showStockDialog(holder, product, false)
+        }
+    }
+
+    private fun showStockDialog(
+        holder: ProductViewHolder,
+        product: Product,
+        isStockIn: Boolean
+    ) {
+        val context = holder.itemView.context
+
+        val quantityInput = EditText(context).apply {
+            hint = "Enter quantity"
+            inputType = InputType.TYPE_CLASS_NUMBER
+        }
+
+        val title = if (isStockIn) {
+            "Stock In - ${product.name}"
+        } else {
+            "Stock Out - ${product.name}"
+        }
+
+        val dialog = AlertDialog.Builder(context)
+            .setTitle(title)
+            .setView(quantityInput)
+            .setPositiveButton("Confirm", null)
+            .setNegativeButton("Cancel", null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener {
+
+                    val amount = quantityInput.text.toString().toIntOrNull()
+
+                    if (amount == null || amount <= 0) {
+                        quantityInput.error = "Enter a valid quantity"
+                        return@setOnClickListener
+                    }
+
+                    val previousQuantity = product.quantity
+
+                    val newQuantity = if (isStockIn) {
+                        previousQuantity + amount
+                    } else {
+                        previousQuantity - amount
+                    }
+
+                    if (newQuantity < 0) {
+                        quantityInput.error = "Not enough stock available"
+                        return@setOnClickListener
+                    }
+
+                    val index = products.indexOfFirst {
+                        it.id == product.id
+                    }
+
+                    if (index != -1) {
+                        val updatedProduct = product.copy(
+                            quantity = newQuantity
+                        )
+
+                        products[index] = updatedProduct
+
+                        InventoryStore.save(context)
+
+                        InventoryStore.recordMovement(
+                            context,
+                            updatedProduct,
+                            previousQuantity,
+                            newQuantity
+                        )
+
+                        refresh()
+
+                        Toast.makeText(
+                            context,
+                            "Stock updated successfully",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        dialog.dismiss()
+                    }
+                }
+        }
+
+        dialog.show()
     }
 
     override fun getItemCount(): Int = displayedProducts.size
